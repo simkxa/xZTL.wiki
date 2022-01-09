@@ -38,3 +38,10 @@ Linux 读写锁分析
      7)非阻塞请求写锁:pthread_rwlock_trywrlock
 
                 int pthread_rwlock_trywrock(pthread_rwlock_t * rwlock); 
+
+关于读，写锁在xztl中的可能应用范围: 
+1）在给线程分配node的时候， 会对pro->spin 加锁， 因为这个是线程修改内容，因此用读写锁不合适
+pthread_spin_lock(&pro->spin);  
+
+2）pthread_spin_lock(&td->ucmd_spin)
+第二处加锁是针对ucmd 隶属的线程队列， 这个属于生产者消费者模型，但是两个线程都有对队列的修改操作， 不符合读，写锁的模型假设。
