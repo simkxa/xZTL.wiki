@@ -1,4 +1,4 @@
-因为C++ 未提供线程安全的集合， 需要自定义线程安全的map，被rocksdb 使用： 
+因为C++ 未提供线程安全的集合， 需要自定义线程安全的map，被rocksdb 使用,替换原有的map 数据结构，给rocksdb的map操作提供统一接口，完成sst到znsfile的映射： 
 #ifndef ThreadSafes_h__
 #define ThreadSafes_h__
 
